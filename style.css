@@ -1,0 +1,409 @@
+/* ===== 基礎 ===== */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:
+  "Poppins",
+  "Noto Sans TC",
+  sans-serif;
+}
+
+body{
+
+  height:100vh;
+
+  display:flex;
+  flex-direction:column;
+
+  justify-content:center;
+  align-items:center;
+
+  overflow:hidden;
+
+  position:relative;
+
+  background:
+  linear-gradient(
+  -45deg,
+  #ff9a9e,
+  #fad0c4,
+  #fbc2eb,
+  #a18cd1);
+
+  background-size:400% 400%;
+
+  animation:
+  bgMove 12s ease infinite;
+}
+
+/* ===== 動態背景 ===== */
+
+@keyframes bgMove{
+
+  0%{
+    background-position:0% 50%;
+  }
+
+  50%{
+    background-position:100% 50%;
+  }
+
+  100%{
+    background-position:0% 50%;
+  }
+}
+
+/* ===== 光球 ===== */
+
+.blur{
+
+  position:absolute;
+
+  border-radius:50%;
+
+  filter:blur(120px);
+
+  opacity:0.6;
+
+  animation:
+  floatBlur 8s ease-in-out infinite;
+}
+
+.blur1{
+
+  width:350px;
+  height:350px;
+
+  background:#ffffff;
+
+  top:-100px;
+  left:-100px;
+}
+
+.blur2{
+
+  width:400px;
+  height:400px;
+
+  background:#ff80bf;
+
+  bottom:-150px;
+  right:-120px;
+}
+
+@keyframes floatBlur{
+
+  0%{
+    transform:translateY(0);
+  }
+
+  50%{
+    transform:translateY(-30px);
+  }
+
+  100%{
+    transform:translateY(0);
+  }
+}
+
+/* ===== 標題 ===== */
+
+#moodTitle{
+
+  color:white;
+
+  font-size:42px;
+
+  font-weight:800;
+
+  margin-bottom:35px;
+
+  z-index:10;
+
+  letter-spacing:1px;
+
+  text-shadow:
+  0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* ===== 卡片 ===== */
+
+.card{
+
+  width:400px;
+
+  padding:45px 35px;
+
+  border-radius:40px;
+
+  background:
+  rgba(255,255,255,0.16);
+
+  backdrop-filter:blur(22px);
+
+  border:
+  1px solid rgba(255,255,255,0.28);
+
+  box-shadow:
+  0 25px 50px rgba(0,0,0,0.18),
+  inset 0 0 18px rgba(255,255,255,0.15);
+
+  text-align:center;
+
+  position:relative;
+
+  z-index:5;
+
+  transition:0.4s;
+}
+
+/* 滑鼠3D效果 */
+
+.card:hover{
+
+  transform:
+  rotateX(5deg)
+  rotateY(-5deg)
+  scale(1.02);
+}
+
+/* ===== emoji盒子 ===== */
+
+#colorBox{
+
+  width:210px;
+  height:210px;
+
+  margin:0 auto 40px;
+
+  border-radius:50px;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  background:
+  rgba(255,255,255,0.22);
+
+  border:
+  1px solid rgba(255,255,255,0.35);
+
+  backdrop-filter:blur(15px);
+
+  box-shadow:
+  inset 0 0 18px rgba(255,255,255,0.22),
+  0 20px 35px rgba(0,0,0,0.12);
+
+  transition:0.5s;
+}
+
+/* ===== emoji ===== */
+
+#moodEmoji{
+
+  font-size:100px;
+
+  animation:
+  emojiFloat 3s ease-in-out infinite;
+
+  transition:0.3s;
+
+  filter:
+  drop-shadow(
+  0 0 12px rgba(255,255,255,0.6));
+}
+
+@keyframes emojiFloat{
+
+  0%{
+    transform:translateY(0);
+  }
+
+  50%{
+    transform:translateY(-12px);
+  }
+
+  100%{
+    transform:translateY(0);
+  }
+}
+
+/* ===== 按鈕 ===== */
+
+.buttons{
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:18px;
+}
+
+button{
+
+  border:none;
+
+  padding:18px;
+
+  border-radius:20px;
+
+  font-size:18px;
+
+  font-weight:700;
+
+  color:white;
+
+  cursor:pointer;
+
+  transition:0.3s;
+
+  position:relative;
+
+  overflow:hidden;
+
+  box-shadow:
+  0 12px 30px rgba(0,0,0,0.15);
+}
+
+/* 光澤 */
+
+button::before{
+
+  content:"";
+
+  position:absolute;
+
+  width:120px;
+  height:220%;
+
+  background:
+  rgba(255,255,255,0.25);
+
+  transform:rotate(25deg);
+
+  left:-140px;
+  top:-60px;
+
+  transition:0.6s;
+}
+
+button:hover::before{
+
+  left:120%;
+}
+
+/* hover */
+
+button:hover{
+
+  transform:
+  translateY(-5px)
+  scale(1.03);
+
+  box-shadow:
+  0 18px 35px rgba(0,0,0,0.2);
+}
+
+/* 點擊 */
+
+button:active{
+  transform:scale(0.96);
+}
+
+/* ===== 開心 ===== */
+
+#happyBtn{
+
+  background:
+  linear-gradient(
+  135deg,
+  #ff9966,
+  #ff5e62);
+}
+
+/* ===== 難過 ===== */
+
+#sadBtn{
+
+  background:
+  linear-gradient(
+  135deg,
+  #36d1dc,
+  #5b86e5);
+}
+
+/* ===== 重置 ===== */
+
+#resetBtn{
+
+  background:
+  linear-gradient(
+  135deg,
+  #c471f5,
+  #fa71cd);
+}
+
+/* ===== 粒子 ===== */
+
+.particle{
+
+  position:absolute;
+
+  pointer-events:none;
+
+  font-size:30px;
+
+  animation:
+  explode 1.2s forwards;
+
+  z-index:99;
+}
+
+@keyframes explode{
+
+  0%{
+
+    opacity:1;
+
+    transform:
+    translate(0,0)
+    scale(1);
+  }
+
+  100%{
+
+    opacity:0;
+
+    transform:
+    translate(var(--x),var(--y))
+    scale(2)
+    rotate(720deg);
+  }
+}
+
+/* ===== emoji跳動 ===== */
+
+.bounce{
+  animation:bounce 0.5s;
+}
+
+@keyframes bounce{
+
+  0%{
+    transform:scale(1);
+  }
+
+  40%{
+    transform:scale(1.35);
+  }
+
+  70%{
+    transform:scale(0.9);
+  }
+
+  100%{
+    transform:scale(1);
+  }
+}
