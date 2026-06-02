@@ -1,67 +1,105 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
-
 <head>
-
-  <meta charset="UTF-8">
-
-  <meta name="viewport"
-  content="width=device-width, initial-scale=1.0">
-
-  <title>IG 心情切換</title>
-
-  <link rel="stylesheet" href="style.css">
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拾光 Shelter</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
 </head>
-
 <body>
 
-  <!-- 背景光球 -->
+<div id="dragMenu">
+<div>🏠</div>
+<div onclick="location.href='#doctor'">👩‍⚕️</div>
+<div onclick="location.href='#article'">📖</div>
+<div onclick="location.href='#booking'">📅</div>
+</div>
 
-  <div class="blur blur1"></div>
-  <div class="blur blur2"></div>
+<button id="homeBtn">↑</button>
 
-  <!-- 標題 -->
+<header>
+<div class='logo'>☀ 拾光 Shelter</div>
+<nav>
+<a href='#about'>認識</a>
+<a href='#doctor'>心理師</a>
+<a href='#article'>文章</a>
+<a href='#ask'>提問</a>
+<a href='#booking'>預約</a>
+</nav>
+<button class='helpBtn'>立即協助</button>
+</header>
 
-  <h2 id="moodTitle">
-    今天心情如何？
-  </h2>
+<section class='hero' id='top'>
+<div>
+<h1>你不需要一個人承受。</h1>
+<p>在這裡，慢慢找回安全感。</p>
+<button>開始尋求幫助</button>
+</div>
+<div class='heroCard'>今天先深呼吸一下 🌙</div>
+</section>
 
-  <!-- 卡片 -->
+<section id='about' class='fade'>
+<h2>你可能正在經歷...</h2>
+<div class='cards'>
+<div class='card'>我不知道這算不算</div>
+<div class='card'>熟人碰觸</div>
+<div class='card'>網路性暴力</div>
+<div class='card'>約會中的強迫</div>
+</div>
+</section>
 
-  <div class="card">
+<section id='doctor' class='fade'>
+<h2>尋找心理師</h2>
+<input id='searchDoctor' placeholder='搜尋專長...'>
+<div class='doctorContainer'>
+<div class='doctorCard'>
+<img src='https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=800'>
+<h3>林語安</h3>
+<p>創傷/PTSD/焦慮</p>
+<button>預約</button>
+</div>
+<div class='doctorCard'>
+<img src='https://images.unsplash.com/photo-1594824388853-d0c1f5d7f5d4?q=80&w=800'>
+<h3>陳思柔</h3>
+<p>性創傷/青少年</p>
+<button>預約</button>
+</div>
+</div>
+</section>
 
-    <!-- emoji -->
+<section id='article' class='fade'>
+<h2>文章專欄</h2>
+<div class='articleWrap'>
+<div class='article'>為什麼我一直怪自己？</div>
+<div class='article'>創傷後失眠正常嗎？</div>
+<div class='article'>第一次諮商要準備什麼？</div>
+</div>
+</section>
 
-    <div id="colorBox">
+<section id='ask' class='fade'>
+<h2>匿名提問</h2>
+<input id='questionInput'>
+<button onclick='postQuestion()'>送出</button>
+<div id='wall'></div>
+</section>
 
-      <span id="moodEmoji">
-        😶
-      </span>
+<section id='booking' class='fade'>
+<h2>預約</h2>
+<select><option>選擇心理師</option></select>
+<input type='date'>
+<input type='time'>
+<textarea placeholder='想聊什麼'></textarea>
+<button onclick='booking()'>確認</button>
+</section>
 
-    </div>
+<div id='popup'>
+<h3>需要什麼協助？</h3>
+<p>情緒支持</p>
+<p>法律資訊</p>
+<button onclick='closePopup()'>關閉</button>
+</div>
 
-    <!-- 按鈕 -->
-
-    <div class="buttons">
-
-      <button id="happyBtn">
-        越來越開心 ☀️
-      </button>
-
-      <button id="sadBtn">
-        越來越難過 🌧️
-      </button>
-
-      <button id="resetBtn">
-        恢復原狀 ✨
-      </button>
-
-    </div>
-
-  </div>
-
-  <script src="script.js"></script>
-
+<script src='script.js'></script>
 </body>
 </html>
