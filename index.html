@@ -1,105 +1,418 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>拾光 Shelter</title>
-<link rel="stylesheet" href="style.css">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>心之著陸｜心理諮商所</title>
+  <meta name="description" content="心之著陸心理諮商所，提供性創傷療癒、焦慮調節、創傷復原與親密界線修復服務。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
+  <button class="quick-exit" id="quickExit">快速離開</button>
+  <button class="back-top" id="backTop">↑</button>
 
-<div id="dragMenu">
-<div>🏠</div>
-<div onclick="location.href='#doctor'">👩‍⚕️</div>
-<div onclick="location.href='#article'">📖</div>
-<div onclick="location.href='#booking'">📅</div>
-</div>
+  <header class="header" id="top">
+    <nav class="navbar">
+      <a class="brand" href="#top">
+        <div class="logo-mark">🪶</div>
+        <div class="brand-text">
+          <h3>心之著陸</h3>
+          <p>Heart Landing Counseling Center</p>
+        </div>
+      </a>
 
-<button id="homeBtn">↑</button>
+      <button class="menu-btn" id="menuBtn" aria-label="開啟選單">
+        <span></span><span></span><span></span>
+      </button>
 
-<header>
-<div class='logo'>☀ 拾光 Shelter</div>
-<nav>
-<a href='#about'>認識</a>
-<a href='#doctor'>心理師</a>
-<a href='#article'>文章</a>
-<a href='#ask'>提問</a>
-<a href='#booking'>預約</a>
-</nav>
-<button class='helpBtn'>立即協助</button>
-</header>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">關於</a>
+        <a href="#services">服務</a>
+        <a href="#team">心理師</a>
+        <a href="#calendar">門診</a>
+        <a href="#resources">專欄</a>
+        <a href="#faq">FAQ</a>
+        <a href="#appointment" class="nav-cta">預約</a>
+      </div>
+    </nav>
 
-<section class='hero' id='top'>
-<div>
-<h1>你不需要一個人承受。</h1>
-<p>在這裡，慢慢找回安全感。</p>
-<button>開始尋求幫助</button>
-</div>
-<div class='heroCard'>今天先深呼吸一下 🌙</div>
-</section>
+    <section class="hero layered-hero">
+      <div class="ambient ambient-one"></div>
+      <div class="ambient ambient-two"></div>
+      <div class="hero-copy reveal">
+        <p class="brand-tagline">安心・理解・陪伴</p>
+        <p class="eyebrow">TRAUMA-INFORMED COUNSELING</p>
+        <h1>在這裡，<br>你的情緒可以安全著陸。</h1>
+        <p>
+          不需要急著變好，也不需要一次說出所有故事。
+          我們會按照你的步調，陪你慢慢找回生活裡的安全感。
+        </p>
+        <div class="hero-actions">
+          <a href="#appointment" class="btn primary">立即預約</a>
+          <a href="#calendar" class="btn ghost">查看門診時間</a>
+        </div>
+      </div>
 
-<section id='about' class='fade'>
-<h2>你可能正在經歷...</h2>
-<div class='cards'>
-<div class='card'>我不知道這算不算</div>
-<div class='card'>熟人碰觸</div>
-<div class='card'>網路性暴力</div>
-<div class='card'>約會中的強迫</div>
-</div>
-</section>
+      <aside class="booking-card reveal">
+        <p class="eyebrow">Quick Booking</p>
+        <h2>快速預約</h2>
 
-<section id='doctor' class='fade'>
-<h2>尋找心理師</h2>
-<input id='searchDoctor' placeholder='搜尋專長...'>
-<div class='doctorContainer'>
-<div class='doctorCard'>
-<img src='https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=800'>
-<h3>林語安</h3>
-<p>創傷/PTSD/焦慮</p>
-<button>預約</button>
-</div>
-<div class='doctorCard'>
-<img src='https://images.unsplash.com/photo-1594824388853-d0c1f5d7f5d4?q=80&w=800'>
-<h3>陳思柔</h3>
-<p>性創傷/青少年</p>
-<button>預約</button>
-</div>
-</div>
-</section>
+        <label>
+          心理師
+          <select id="heroTherapist">
+            <option value="林柔安 諮商心理師">林柔安 諮商心理師</option>
+            <option value="陳宇恆 諮商心理師">陳宇恆 諮商心理師</option>
+            <option value="由本所協助安排">由本所協助安排</option>
+          </select>
+        </label>
 
-<section id='article' class='fade'>
-<h2>文章專欄</h2>
-<div class='articleWrap'>
-<div class='article'>為什麼我一直怪自己？</div>
-<div class='article'>創傷後失眠正常嗎？</div>
-<div class='article'>第一次諮商要準備什麼？</div>
-</div>
-</section>
+        <label>
+          日期
+          <input type="date" id="heroDate" />
+        </label>
 
-<section id='ask' class='fade'>
-<h2>匿名提問</h2>
-<input id='questionInput'>
-<button onclick='postQuestion()'>送出</button>
-<div id='wall'></div>
-</section>
+        <label>
+          時段
+          <select id="heroTime">
+            <option>請先選擇日期</option>
+          </select>
+        </label>
 
-<section id='booking' class='fade'>
-<h2>預約</h2>
-<select><option>選擇心理師</option></select>
-<input type='date'>
-<input type='time'>
-<textarea placeholder='想聊什麼'></textarea>
-<button onclick='booking()'>確認</button>
-</section>
+        <label>
+          聯絡方式
+          <select id="heroContact">
+            <option>LINE</option>
+            <option>電話</option>
+            <option>Email</option>
+          </select>
+        </label>
 
-<div id='popup'>
-<h3>需要什麼協助？</h3>
-<p>情緒支持</p>
-<p>法律資訊</p>
-<button onclick='closePopup()'>關閉</button>
-</div>
+        <button class="btn primary full" id="copyToForm">帶入正式表單</button>
 
-<script src='script.js'></script>
+        <p class="safe-note">可使用化名。若需要隱密聯繫，可在正式表單中設定。</p>
+      </aside>
+    </section>
+  </header>
+
+  <main>
+    <section class="section narrow reveal" id="about">
+      <p class="eyebrow">About</p>
+      <h2>一個安靜、溫和、能被理解的地方</h2>
+      <p>
+        心之著陸心理諮商所專注於性創傷、創傷後壓力、焦慮調節與親密界線修復。
+        我們重視創傷知情精神，不催促、不評斷、不要求你立刻說出所有細節。
+        你可以只說目前願意說的部分，剩下的，等你準備好再慢慢來。
+      </p>
+    </section>
+
+
+    <section class="section visual-layer reveal">
+      <div class="layer-panel">
+        <div>
+          <p class="eyebrow">Safe Space</p>
+          <h2>不是要求你立刻好起來，<br>而是先讓你不用再獨自撐著。</h2>
+        </div>
+        <p>
+          我們用低刺激、低壓力、好理解的設計方式，讓使用者在進入網站的第一刻，
+          就能感覺到被尊重、被保護，也能清楚知道下一步可以怎麼做。
+        </p>
+      </div>
+    </section>
+
+    <section class="section reveal" id="services">
+      <div class="section-title">
+        <p class="eyebrow">Services</p>
+        <h2>我們可以陪你面對的事情</h2>
+        <p>以簡單、穩定、可理解的方式，協助你重新建立安全感。</p>
+      </div>
+
+      <div class="grid three">
+        <article class="soft-card">
+          <span class="num">01</span>
+          <h3>性創傷療癒</h3>
+          <p>陪伴創傷經驗後的情緒整理、自責鬆動與安全感重建。</p>
+        </article>
+        <article class="soft-card">
+          <span class="num">02</span>
+          <h3>焦慮與創傷反應</h3>
+          <p>理解凍結、抽離、警覺與失眠等反應，協助身心慢慢穩定。</p>
+        </article>
+        <article class="soft-card">
+          <span class="num">03</span>
+          <h3>關係與界線修復</h3>
+          <p>重新學習信任、表達不舒服，建立尊重自己的親密界線。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section warm reveal">
+      <div class="section-title">
+        <p class="eyebrow">Process</p>
+        <h2>你可以照自己的速度開始</h2>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <span>1</span>
+          <h3>留下安全聯絡方式</h3>
+          <p>可使用化名，選擇 LINE、電話或 Email。</p>
+        </div>
+        <div class="step">
+          <span>2</span>
+          <h3>初步了解需求</h3>
+          <p>我們會用低壓力的方式確認目前最需要的支持。</p>
+        </div>
+        <div class="step">
+          <span>3</span>
+          <h3>安排正式諮商</h3>
+          <p>由適合的心理師陪伴你，在穩定關係中慢慢復原。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="team">
+      <div class="section-title">
+        <p class="eyebrow">Therapists</p>
+        <h2>諮商師團隊</h2>
+      </div>
+
+      <div class="profile-list">
+        <article class="profile-card">
+          <div class="profile-photo photo-one"></div>
+          <div class="profile-info">
+            <h3>林柔安 <span>諮商心理師</span></h3>
+            <p class="license">國家諮商心理師證照｜台灣創傷知情學會會員</p>
+            <blockquote>「我們不需要逼自己遺忘過去，但我們可以一起在當下找到安穩呼吸的方法。」</blockquote>
+            <p>林心理師具備超過十年的性侵害個案支持經驗，專長為創傷後壓力整合、危機干預與身體經驗療癒。</p>
+          </div>
+        </article>
+
+        <article class="profile-card">
+          <div class="profile-photo photo-two"></div>
+          <div class="profile-info">
+            <h3>陳宇恆 <span>諮商心理師</span></h3>
+            <p class="license">國家諮商心理師證照｜EMDR 創傷減敏感整合專家</p>
+            <blockquote>「不論男性或女性，脆弱與受傷都值得被完全看見、被完全溫柔地承接。」</blockquote>
+            <p>陳心理師專精於男性性創傷支持、親密界線依附修復，以及大腦創傷防禦機制的鬆解與重構。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section reveal" id="calendar">
+      <div class="section-title">
+        <p class="eyebrow">Clinic Calendar</p>
+        <h2>門診行事曆</h2>
+        <p>點選可預約日期後，下方會顯示可選時段。</p>
+      </div>
+
+      <div class="calendar-layout">
+        <div class="calendar-card">
+          <div class="calendar-head">
+            <button id="prevMonth">‹</button>
+            <h3 id="calendarTitle"></h3>
+            <button id="nextMonth">›</button>
+          </div>
+
+          <div class="legend">
+            <span><i class="dot open"></i>尚有名額</span>
+            <span><i class="dot few"></i>剩餘 1 位</span>
+            <span><i class="dot full-dot"></i>已額滿</span>
+            <span><i class="dot rest"></i>休診</span>
+          </div>
+
+          <div class="weekdays">
+            <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+          </div>
+          <div class="days" id="calendarDays"></div>
+        </div>
+
+        <aside class="slot-card">
+          <h3 id="selectedDateTitle">請選擇日期</h3>
+          <p id="slotHint">選擇行事曆上的可約日期，即可查看時段。</p>
+          <div class="time-slots" id="timeSlots"></div>
+
+          <div class="clinic-hours">
+            <h4>門診時間</h4>
+            <p>週一、三、五：13:00 - 21:00</p>
+            <p>週二、四：14:00 - 18:00</p>
+            <p>週六：10:00 - 18:00</p>
+            <p>週日：固定休診</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section reveal" id="resources">
+      <div class="section-title">
+        <p class="eyebrow">Resources</p>
+        <h2>療癒專欄與心靈科普</h2>
+        <p>用簡單語言理解創傷反應，慢慢放下對自己的責備。</p>
+      </div>
+
+      <div class="grid three">
+        <article class="article-card">
+          <p class="tag">創傷復原與生理機制</p>
+          <h3>理解創傷後的「凍結與抽離」反應</h3>
+          <p>這不是懦弱，而是身體在極端恐懼中自動啟動的保護反應。</p>
+          <button data-article="freeze">閱讀文章 →</button>
+        </article>
+        <article class="article-card">
+          <p class="tag">安心界線與主權</p>
+          <h3>如何對不舒服的觸碰說不？</h3>
+          <p>重新建立健康界線，是重建心理安全感的重要一步。</p>
+          <button data-article="boundary">閱讀文章 →</button>
+        </article>
+        <article class="article-card">
+          <p class="tag">自我陪伴</p>
+          <h3>如何陪伴受傷的自己</h3>
+          <p>復原不是逼自己忘記，而是慢慢重新把自己接回來。</p>
+          <button data-article="self">閱讀文章 →</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="section appointment-section reveal" id="appointment">
+      <div class="appointment-copy">
+        <p class="eyebrow">Appointment</p>
+        <h2>正式諮商預約表單</h2>
+        <p>你只需要留下目前感到舒服、願意分享的部分。若需要隱密聯繫，請在安全設定中選擇。</p>
+        <div class="privacy-box">
+          <strong>🛡️ 隱私提醒</strong>
+          <p>可使用化名。資料送出後，本網站僅做前端模擬，不會真的傳送到伺服器。</p>
+        </div>
+      </div>
+
+      <form class="appointment-form" id="appointmentForm">
+        <label>您的稱呼 / 匿名化名 <span>*</span>
+          <input type="text" name="name" required placeholder="例如：小柔 / S / 匿名">
+        </label>
+
+        <div class="form-row">
+          <label>心理師
+            <select name="therapist" id="formTherapist">
+              <option>林柔安 諮商心理師</option>
+              <option>陳宇恆 諮商心理師</option>
+              <option>由本所協助安排</option>
+            </select>
+          </label>
+
+          <label>預約日期
+            <input type="date" name="date" id="formDate">
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>預約時段
+            <select name="time" id="formTime">
+              <option>13:00</option>
+              <option>14:00</option>
+              <option>15:00</option>
+              <option>16:00</option>
+              <option>19:00</option>
+              <option>20:00</option>
+            </select>
+          </label>
+
+          <label>首選聯絡方式 <span>*</span>
+            <select name="method" id="formContact" required>
+              <option>LINE</option>
+              <option>電話</option>
+              <option>Email</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>LINE ID
+            <input type="text" name="line" placeholder="請確認已開啟搜尋權限">
+          </label>
+
+          <label>電話號碼
+            <input type="tel" name="phone" placeholder="09xx-xxx-xxx">
+          </label>
+        </div>
+
+        <label>專屬隱私安全接聽設定
+          <select name="safeCall">
+            <option>任何時間皆可接聽，但請先表明是心理諮商所</option>
+            <option>僅限平假日晚上 18:00 - 21:00 之間致電</option>
+            <option>若電話由他人接聽，請偽裝成「包裹快遞通知」</option>
+            <option>請先不要打電話，僅用文字聯繫</option>
+          </select>
+        </label>
+
+        <label>目前想先讓我們知道的心情或需求
+          <textarea name="message" rows="5" placeholder="不用寫得完整，只寫你願意說的部分就好。"></textarea>
+        </label>
+
+        <button class="btn primary full" type="submit">確認無誤 · 安全送出</button>
+      </form>
+    </section>
+
+    <section class="section reveal" id="faq">
+      <div class="section-title">
+        <p class="eyebrow">FAQ</p>
+        <h2>常見問題</h2>
+      </div>
+
+      <div class="faq-list">
+        <details>
+          <summary>我一定要說出完整發生經過嗎？</summary>
+          <p>不需要。你可以只說目前最困擾你的感受、身體反應或生活影響。</p>
+        </details>
+        <details>
+          <summary>可以先匿名詢問嗎？</summary>
+          <p>可以。你可以使用化名或只留下 LINE，等你覺得安全後再補充其他資訊。</p>
+        </details>
+        <details>
+          <summary>如果我不想接電話怎麼辦？</summary>
+          <p>表單內可以選擇僅用文字聯繫，我們會尊重你的安全設定。</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <h2>心之著陸心理諮商所</h2>
+    <p>創傷知情｜安全陪伴｜尊重隱私</p>
+
+    <div class="footer-grid">
+      <div>
+        <h3>服務時間</h3>
+        <p>週一至週五 13:00 - 21:00<br>週六 10:00 - 18:00<br>週日公休</p>
+      </div>
+      <div>
+        <h3>聯絡方式</h3>
+        <p>電話：(02) 2345-6789<br>LINE：@heartlanding</p>
+      </div>
+      <div>
+        <h3>診所地址</h3>
+        <p>台北市大安區療癒路 100 號 4 樓<br>捷運大安站步行約 3 分鐘</p>
+      </div>
+    </div>
+
+    <p class="copyright">© 2026 心之著陸心理諮商所. All Rights Reserved.</p>
+  </footer>
+
+  <div class="modal" id="articleModal">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose">×</button>
+      <p class="eyebrow" id="modalTag">Resources</p>
+      <h2 id="modalTitle"></h2>
+      <p id="modalBody"></p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">
+    <strong></strong>
+    <span></span>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
